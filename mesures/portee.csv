@@ -1,0 +1,5 @@
+distance_m,environnement,loss_pct,obstacles
+1,interieur,0.0,aucun
+5,interieur,0.0,aucun
+15,interieur,25.0,1 mur
+20,interieur,30.0,1 mur
