@@ -1,0 +1,22 @@
+# Service systemd : démarre le pont série -> MQTT au boot du Raspberry Pi.
+# Installation :
+#   sudo cp espnow-bridge.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now espnow-bridge
+#   journalctl -u espnow-bridge -f        (pour voir les messages)
+# Adapter User, WorkingDirectory et --port si besoin.
+[Unit]
+Description=Projet 2 - Pont serie (passerelle ESP-NOW) vers MQTT
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/Projet2_ESP-NOW/raspberry/bridge
+ExecStart=/home/pi/Projet2_ESP-NOW/raspberry/bridge/venv/bin/python serial_mqtt_bridge.py --port /dev/ttyUSB0 --mqtt-host localhost
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
